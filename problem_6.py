@@ -1,4 +1,5 @@
 from typing import Optional
+from typing import List
 
 class Node:
     """
@@ -103,6 +104,22 @@ class LinkedList:
             node = node.next
 
         return size
+    
+    def __eq__(self, other):
+        self_list = []
+        node: Optional[Node] = self.head
+        while node:
+            self_list.append(node.value)
+            node = node.next
+
+        other_list = []
+        node: Optional[Node] = other.head
+        while node:
+            other_list.append(node.value)
+            node = node.next
+        
+        return self_list == other_list
+
 
 
 def union(llist_1: LinkedList, llist_2: LinkedList) -> LinkedList:
@@ -122,10 +139,24 @@ def union(llist_1: LinkedList, llist_2: LinkedList) -> LinkedList:
         A new linked list containing all unique elements from both input linked lists.
     """
     # Use a set to store all unique elements
-    pass
+    s = set()
+    
+    node = llist_1.head
+    while node:
+        s.add(node.value)
+        node = node.next
+    
+    node = llist_2.head
+    while node:
+        s.add(node.value)
+        node = node.next
 
-    # Create a new linked list to store the union
-    pass
+    ret = LinkedList()
+    for e in s:
+        ret.append(e)
+
+    return ret
+    
 
 def intersection(llist_1: LinkedList, llist_2: LinkedList) -> LinkedList:
     """
@@ -144,51 +175,74 @@ def intersection(llist_1: LinkedList, llist_2: LinkedList) -> LinkedList:
         A new linked list containing all elements that are present in both input linked lists.
     """
     # Use sets to find the intersection
-    pass
+    s1 = set()
+    s2 = set()
 
     # Find the intersection of both sets
-    pass
+    node = llist_1.head
+    while node:
+        s1.add(node.value)
+        node = node.next
+    
+    node = llist_2.head
+    while node:
+        s2.add(node.value)
+        node = node.next
 
     # Create a new linked list to store the intersection
-    pass
+    ret = LinkedList()
+    for e in s1.intersection(s2):
+        ret.append(e)
+    
+    return ret
+
 
 if __name__ == "__main__":
-    ## Test case 1
-    linked_list_1 = LinkedList()
-    linked_list_2 = LinkedList()
-
-    element_1 = [3, 2, 4, 35, 6, 65, 6, 4, 3, 21]
-    element_2 = [6, 32, 4, 9, 6, 1, 11, 21, 1]
+    def build_ll(element_list: List[int]) -> LinkedList:
+        ll = LinkedList()
+        for i in element_list:
+            ll.append(i)
+        return ll
     
-    for i in element_1:
-        linked_list_1.append(i)
+    def assert_op(l1: List[int], l2: List[int], 
+                  expected_union: List[int], expected_intersection: List[int],
+                  case: int) -> None:
+        linked_list_1 = build_ll(l1)
+        linked_list_2 = build_ll(l2)
+        expected_union_1 = build_ll(expected_union)
+        expected_intersection_1 = build_ll(expected_intersection)
+        
+        print(f"Test Case {case}:")
+        union_ll_1 = union(linked_list_1, linked_list_2)
+        intersection_ll_1 = intersection(linked_list_1, linked_list_2)
+        print("Union:", union_ll_1) 
+        print("Intersection:", intersection_ll_1) 
+        assert union_ll_1 == expected_union_1
+        assert intersection_ll_1 == expected_intersection_1
 
-    for i in element_2:
-        linked_list_2.append(i)
-
-    print("Test Case 1:")
-    print("Union:", union(linked_list_1, linked_list_2)) # Expected: 1, 2, 3, 4, 6, 9, 11, 21, 32, 35, 65
-    print("Intersection:", intersection(linked_list_1, linked_list_2)) # Expected: 4, 6, 21
-
+    ###########################################################################
+    ## Test case 1
+    ###########################################################################
+    assert_op([3, 2, 4, 35, 6, 65, 6, 4, 3, 21],
+              [6, 32, 4, 9, 6, 1, 11, 21, 1],
+              [32, 65, 2, 35, 3, 4, 6, 1, 9, 11, 21],
+              [4, 21, 6],
+              1)
+    ###########################################################################
     ## Test case 2
-    linked_list_3 = LinkedList()
-    linked_list_4 = LinkedList()
+    ###########################################################################
+    assert_op([3, 2, 4, 35, 6, 65, 6, 4, 3, 23],
+              [1, 7, 8, 9, 11, 21, 1],
+              [65, 2, 35, 3, 4, 6, 1, 7, 8, 9, 11, 21, 23],
+              [],
+              2)
 
-    element_1 = [3, 2, 4, 35, 6, 65, 6, 4, 3, 23]
-    element_2 = [1, 7, 8, 9, 11, 21, 1]
-
-    for i in element_1:
-        linked_list_3.append(i)
-
-    for i in element_2:
-        linked_list_4.append(i)
-
-    print("\nTest Case 2:")
-    print("Union:", union(linked_list_3, linked_list_4)) # Expected: 1, 2, 3, 4, 6, 7, 8, 9, 11, 21, 23, 35, 65
-    print("Intersection:", intersection(linked_list_3, linked_list_4)) # Expected: empty
-
+    ###########################################################################
     ## Test case 3
-    pass
-
+    ###########################################################################
+    assert_op([], [1, 2, 3], [1, 2, 3], [], 3)
+    
+    ###########################################################################
     ## Test case 4
-    pass
+    ###########################################################################
+    assert_op([], [], [], [], 4)
