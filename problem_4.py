@@ -128,12 +128,20 @@ if __name__ == "__main__":
     child.add_group(sub_child)
     parent.add_group(child)
 
+    ###########################################################################
     # Test Case 1: User is in a nested subgroup
-    print("Test Case 1")
-    print(is_user_in_group("sub_child_user", parent))  # Expected output: True
+    ###########################################################################
+    print("Test Case 1: User is in a nested subgroup")
+    assert is_user_in_group("sub_child_user", parent)
 
-    # Test Case 2
-    pass
-
-    # Test Case 3
-    pass
+    ###########################################################################
+    # Test Case 2: User is in a non-nested group
+    ###########################################################################
+    print("Test Case 2: User is in a non-nested group")
+    assert is_user_in_group("sub_child_user", sub_child)
+    
+    ###########################################################################
+    # Test Case 3: User is not in any group
+    ###########################################################################
+    print("Test Case 3: User is not in any group")
+    assert is_user_in_group("non_existent_user", parent) == False
